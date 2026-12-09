@@ -1,0 +1,29 @@
+from greet import greet, shout
+
+
+def test_greet():
+    """encryptest 1e1 - encrypted test
+    YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAvZ0dDLzVWOERDNTdoN1VG
+    VUNtVzlnVGdYVFZnY1BxbXpWVHV5Y3BXMHhNClVCc3VVMVdrYm41UW1KNUlQVkg3
+    aCtYUm5oSnFLbGtxR0FZQ2VMc3Z5VkEKLT4gRGQ+Q0AyNS1ncmVhc2UgaV4gSDZC
+    WnsgbCNLbjlURCwKb0ZHTGszZTB5UC9aVHdzajY1b0lCb3NrYmY0TTRFd0EzaHAy
+    N1BGWXRYanUKLS0tIGhMeDdQQjQ5QUFxY2JhM0Q4czQrYTVsSmRJUzVUdnd0ZmRF
+    V2Z4dWNzY0kKT3p4tg+Z1GmCWPQgItrOIpEevYKZb3Sc/2ACzvCPaFVTds02Wcuh
+    7USKLIBLMZDPlaITtlewOVp1wsiZFcdn/2myVKkt8JdwUw==
+    """
+    pass
+
+
+def test_shout():
+    """encryptest 1e1 - encrypted test
+    YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTU09JYktCWG5hUERqNUtx
+    Vlo5dXBqdytLcFN1OVhTcDIwU0FSV1NIWlZjClFRNlgyMytsVkNFclZFZ21TSDJN
+    enFYSDFsOFV2Y256NGtiUklGL0cyNWMKLT4gY1ZVLWdyZWFzZSBeMkFsViZYCjZW
+    OStVUFBqcEY4aEgwbjVvQVAwSnRXby8xbWRLdE93OXAyN3pXRGpZMlcvZ1FLT09S
+    UytyRFNFVlFrcW5ZMkMKaGFIbmowUFkwWVZESHVqRXhMNzlqNUM5M1pvL0kxdmtu
+    dHU5eFIzMG1JZzl5TzE5Ci0tLSAyZDkzYmJ6SnFvWW9mWURsRkFiMDAzN3kzUEVL
+    ZmxuRVNOUDRDT1Q5c0F3Ck2JqtA/Z6WKjGhSJuKun58BzVgqujpssKZiN60AS7PY
+    5IW4SdthAFgyrpboYzztJnIyk2iKJbczklfHXIj3EY6cro/LVMXvUpDwUDDdarcz
+    vzFW7bL5RJ08ZDKcXcFmZ7n+OO18tMGy9tw=
+    """
+    pass
