@@ -2,22 +2,29 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
+  pull_request_target:
 permissions:
   contents: read
 jobs:
   test:
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - run: cargo install --git https://github.com/gamgi/encryptest --rev cef81286a2c89794619cec9c3c8841beb67c49a7 --locked
+      # Setup in trusted environment
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+      - run: cargo install --git https://github.com/gamgi/encryptest --rev 761f5eca60902cd8479f901bb948316607362fbb --locked
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
-      - uses: actions/checkout@v7
+      - run: uv run --no-project --with pytest==8.3.4 pytest --version
+      # Tests in untrusted environment
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          allow-unsafe-pr-checkout: true # pull requests from forks
       - run: encr status --check
-      - run: encr ci --trusted -- uv run --no-project --with pytest==8.3.4 pytest
+      - run: encr ci --hardened -- uv run --offline --no-project --with pytest==8.3.4 pytest
         env:
           ENCRYPTEST_KEY: ${{ secrets.ENCRYPTEST_KEY }}
